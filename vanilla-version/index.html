@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity UPSC Study Tracker — Phased Strategy Command Center</title>
+    
+    <!-- Meta Tags for SEO and premium presentation -->
+    <meta name="description" content="A state-of-the-art personal study tracker for the UPSC Civil Services Examination. Track phases, lectures, completion dates, and weekly debts with rich analytics.">
+    <meta name="author" content="Antigravity Team">
+    <meta name="theme-color" content="#09090e">
+    
+    <!-- Google Fonts: Outfit & Inter for high-end look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for futuristic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js for premium dark neon charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+    
+    <!-- Master Layout Wrapper -->
+    <div class="app-container">
+        
+        <!-- Collapsible Sidebar Navigation -->
+        <aside class="app-sidebar" id="appSidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-compass-drafting logo-icon"></i>
+                    <span class="brand-text text-glow">ANTIGRAVITY</span>
+                </div>
+                <button class="sidebar-toggle-btn" id="sidebarCollapseBtn" aria-label="Collapse Sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                        <a href="#dashboard">
+                            <i class="fa-solid fa-chart-line nav-icon"></i>
+                            <span class="nav-label">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="tracker" id="nav-tracker">
+                        <a href="#tracker">
+                            <i class="fa-solid fa-calendar-days nav-icon"></i>
+                            <span class="nav-label">Study Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="sunday-makeup" id="nav-sunday-makeup">
+                        <a href="#sunday-makeup">
+                            <i class="fa-solid fa-shield-halved nav-icon"></i>
+                            <span class="nav-label">Sunday Debt</span>
+                            <span class="badge debt-badge-indicator" id="debtBadge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="analytics" id="nav-analytics">
+                        <a href="#analytics">
+                            <i class="fa-solid fa-chart-pie nav-icon"></i>
+                            <span class="nav-label">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="subject-library" id="nav-subject-library">
+                        <a href="#subject-library">
+                            <i class="fa-solid fa-book-bookmark nav-icon"></i>
+                            <span class="nav-label">Subject Library</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-view="settings" id="nav-settings">
+                        <a href="#settings">
+                            <i class="fa-solid fa-sliders nav-icon"></i>
+                            <span class="nav-label">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <span>U</span>
+                    </div>
+                    <div class="user-info">
+                        <h4 class="user-name">UPSC Aspirant</h4>
+                        <p class="user-plan">Phase 1 Active</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Sidebar overlay on mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Main Content Area -->
+        <main class="app-main-content">
+            
+            <!-- Global Dashboard Top Bar -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-toggle-btn" id="mobileMenuToggleBtn" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="title-meta-wrapper">
+                        <h2 class="view-title" id="pageTitle">Dashboard</h2>
+                        <p class="view-subtitle" id="pageSubTitle">Command center overview of your study roadmap.</p>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <!-- Quick Stats Pill -->
+                    <div class="quick-status-pill glass-panel">
+                        <span class="status-indicator-dot pulse-animation"></span>
+                        <span id="globalActivePhase">Phase 1: Economy + Polity</span>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button class="icon-action-btn glass-panel" id="themeToggleBtn" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon theme-icon"></i>
+                    </button>
+                    
+                    <!-- Quick Add Button -->
+                    <button class="primary-btn ripple-effect" id="quickAddSubjectBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Subject</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Views Container -->
+            <div class="views-wrapper">
+                
+                <!-- SECTION 1: DASHBOARD VIEW -->
+                <section class="app-view active" id="view-dashboard">
+                    
+                    <!-- Master Hero Progress Section -->
+                    <div class="dashboard-hero-row">
+                        <!-- Giant Linear / Circular Overall Completion Grid -->
+                        <div class="hero-progress-card glass-panel text-glow-card">
+                            <div class="card-glow-bg"></div>
+                            <div class="hero-progress-flex">
+                                <div class="progress-radial-container">
+                                    <svg class="radial-progress-svg" viewBox="0 0 100 100">
+                                        <circle class="radial-progress-bg" cx="50" cy="50" r="40"></circle>
+                                        <circle class="radial-progress-bar" cx="50" cy="50" r="40" id="radialProgressBar"></circle>
+                                    </svg>
+                                    <div class="radial-progress-text">
+                                        <span class="progress-percent" id="dashboardOverallPercent">0%</span>
+                                        <span class="progress-label">UPSC Done</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="hero-progress-details">
+                                    <span class="hero-tag">PREMIUM ROADMAP</span>
+                                    <h3 class="hero-title">Syllabus Conquest Status</h3>
+                                    <p class="hero-description">You have completed <strong id="heroCompletedLectures">0</strong> of <strong id="heroTotalLectures">327</strong> scheduled lectures. Keep pushing to beat your forecasted end date!</p>
+                                    
+                                    <div class="hero-linear-progress-wrapper">
+                                        <div class="linear-progress-track">
+                                            <div class="linear-progress-bar" id="dashboardOverallBar"></div>
+                                        </div>
+                                        <div class="linear-progress-labels">
+                                            <span id="dashboardCompletedLabel">0 Completed</span>
+                                            <span id="dashboardRemainingLabel">327 Remaining</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Today's Focus Card -->
+                        <div class="todays-focus-card glass-panel">
+                            <h3 class="section-card-title">
+                                <i class="fa-solid fa-circle-play neon-blue-text"></i>
+                                Today's Focus
+                            </h3>
+                            <p class="card-helper-text" id="focusDayLabel">Day 8: Wednesday, 29 April 2026</p>
+                            
+                            <div class="todays-slots-container" id="todaysSlotsContainer">
+                                <!-- Dynamically filled with slots -->
+                                <div class="focus-loading-skeleton">
+                                    <div class="skeleton-line"></div>
+                                    <div class="skeleton-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Subject Progress Cards Row -->
+                    <div class="section-header-row">
+                        <h3 class="view-section-title">Subject-Wise Analytics</h3>
+                    </div>
+                    
+                    <div class="subject-progress-grid" id="subjectProgressGrid">
+                        <!-- Dynamic subject cards inject here -->
+                    </div>
+                    
+                    <!-- Phased Strategy Timeline -->
+                    <div class="section-header-row">
+                        <h3 class="view-section-title">Phased Strategy Roadmap</h3>
+                    </div>
+                    
+                    <div class="phases-timeline-grid" id="phasesTimelineGrid">
+                        <!-- Dynamic phase cards -->
+                    </div>
+                </section>
+                
+                <!-- SECTION 2: STUDY TRACKER VIEW -->
+                <section class="app-view" id="view-tracker">
+                    
+                    <!-- Filters and Controls Bar -->
+                    <div class="tracker-controls-bar glass-panel">
+                        <div class="search-box-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="trackerSearchInput" placeholder="Search by lecture number or custom name...">
+                        </div>
+                        
+                        <div class="filters-flex">
+                            <div class="filter-group">
+                                <label for="filterSubject">Subject</label>
+                                <select id="filterSubject" class="glass-select">
+                                    <option value="all">All Subjects</option>
+                                    <!-- Dynamic subjects populated -->
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="filterPhase">Phase</label>
+                                <select id="filterPhase" class="glass-select">
+                                    <option value="all">All Phases</option>
+                                    <option value="Pre-Plan">Pre-Plan</option>
+                                    <option value="Phase 1: Economy + Polity">Phase 1</option>
+                                    <option value="Phase 2: Modern History + Polity">Phase 2</option>
+                                    <option value="Phase 3: Geography + Polity">Phase 3</option>
+                                    <option value="Phase 4: Polity Sprint">Phase 4</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="filterStatus">Status</label>
+                                <select id="filterStatus" class="glass-select">
+                                    <option value="all">All Statuses</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Not Done">Not Done (Debt)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="tracker-actions">
+                            <button class="secondary-btn" id="expandAllDaysBtn" title="Expand All Days">
+                                <i class="fa-solid fa-arrows-up-down"></i>
+                                <span>Expand All</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Study Tracker Grid List -->
+                    <div class="tracker-list-container" id="trackerListContainer">
+                        <!-- Dynamic study days are rendered here -->
+                        <div class="schedule-loader-spinner">
+                            <i class="fa-solid fa-spinner fa-spin fa-2xl"></i>
+                            <p>Loading study matrix...</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 3: SUNDAY MAKEUP VIEW -->
+                <section class="app-view" id="view-sunday-makeup">
+                    <div class="makeup-summary-row">
+                        <!-- Debt Overview Cards -->
+                        <div class="metric-card glass-panel glow-crimson">
+                            <div class="metric-icon-bg crimson-bg">
+                                <i class="fa-solid fa-calendar-times"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h4 class="metric-label">Total Debt Lectures</h4>
+                                <p class="metric-value text-crimson" id="sundayTotalOwed">0</p>
+                                <p class="metric-change">Pending catch-up lectures</p>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card glass-panel glow-emerald">
+                            <div class="metric-icon-bg emerald-bg">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h4 class="metric-label">Total Recovered</h4>
+                                <p class="metric-value text-emerald" id="sundayTotalRecovered">0</p>
+                                <p class="metric-change">Recovered on Sundays</p>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card glass-panel glow-blue">
+                            <div class="metric-icon-bg blue-bg">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h4 class="metric-label">Net Pending Debt</h4>
+                                <p class="metric-value text-blue" id="sundayNetPending">0</p>
+                                <p class="metric-change">Remaining to clear</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sunday-columns-container">
+                        <!-- Left Panel: Debt Breakdown by Subject -->
+                        <div class="sunday-left-panel glass-panel">
+                            <h3 class="section-card-title">Subject-Wise Debt Owed</h3>
+                            <div class="subject-debts-list" id="subjectDebtsList">
+                                <!-- Dynamic breakdown -->
+                            </div>
+                            
+                            <div class="debt-alert-panel">
+                                <i class="fa-solid fa-triangle-exclamation alert-icon"></i>
+                                <div class="alert-content">
+                                    <h4>What counts as debt?</h4>
+                                    <p>Marking a daily lecture slot as <strong>"Not Done"</strong> automatically increments that subject's debt. On Sundays, you can log catch-up sessions here to clear your pending balances!</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel: Sunday Weekly Catch-up Ledger -->
+                        <div class="sunday-right-panel glass-panel">
+                            <h3 class="section-card-title">Sunday Makeup Ledger</h3>
+                            <p class="card-helper-text">Input makeup lectures completed on corresponding Sundays to balance your sheet.</p>
+                            
+                            <div class="makeup-weeks-grid" id="makeupWeeksGrid">
+                                <!-- Dynamic weekly cards -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 4: ANALYTICS VIEW -->
+                <section class="app-view" id="view-analytics">
+                    <!-- Forecast Card -->
+                    <div class="forecast-panel glass-panel glow-blue text-glow-card">
+                        <div class="card-glow-bg"></div>
+                        <div class="forecast-details">
+                            <div class="forecast-stats">
+                                <div class="forecast-metric">
+                                    <span class="forecast-lbl">CURRENT SPEED</span>
+                                    <span class="forecast-val" id="forecastSpeed">0.0</span>
+                                    <span class="forecast-sub">lectures / study day</span>
+                                </div>
+                                <div class="forecast-divider"></div>
+                                <div class="forecast-metric">
+                                    <span class="forecast-lbl">PROJECTED COMPLETION</span>
+                                    <span class="forecast-val text-neon-blue" id="forecastProjectedDate">—</span>
+                                    <span class="forecast-sub" id="forecastDaysOffset">Calculating…</span>
+                                </div>
+                                <div class="forecast-divider"></div>
+                                <div class="forecast-metric">
+                                    <span class="forecast-lbl">TOTAL REMAINING</span>
+                                    <span class="forecast-val text-neon-pink" id="forecastRemaining">0</span>
+                                    <span class="forecast-sub">lectures left</span>
+                                </div>
+                            </div>
+                            <div class="forecast-info-box">
+                                <h3 class="forecast-title">AI Study Velocity Forecast</h3>
+                                <p class="forecast-desc">Calculated dynamically using your active study rate over completed days. Adding new subjects, shifting your scheduled days, working on Sundays, or exceeding targets will automatically recalculate projections in real time!</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Per-Subject Forecast Cards -->
+                    <div class="subject-forecast-section">
+                        <h3 class="section-card-title" style="margin-bottom: 16px;">
+                            <i class="fa-solid fa-bullseye neon-blue-text"></i>
+                            Per-Subject Completion Forecasts
+                        </h3>
+                        <div class="subject-forecast-grid" id="subjectForecastGrid">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Grid -->
+                    <div class="analytics-charts-grid">
+                        <div class="chart-container-card glass-panel">
+                            <h3 class="section-card-title">Cumulative Study Progress</h3>
+                            <div class="chart-canvas-wrapper">
+                                <canvas id="progressLineChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container-card glass-panel">
+                            <h3 class="section-card-title">Subject Completion Ratio</h3>
+                            <div class="chart-canvas-wrapper">
+                                <canvas id="subjectBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 5: SUBJECT LIBRARY VIEW -->
+                <section class="app-view" id="view-subject-library">
+                    <div class="subject-library-container">
+                        <!-- Left Panel: Create Custom Content -->
+                        <div class="library-creator-panel glass-panel">
+                            <h3 class="section-card-title" id="formSectionTitle">
+                                <i class="fa-solid fa-folder-plus neon-blue-text"></i>
+                                Initialize Custom Subject
+                            </h3>
+                            <p class="card-helper-text" id="formSectionHelper">Add custom modules (e.g. Art & Culture, Environment) to automatically fit into placeholders.</p>
+                            
+                            <form id="createSubjectForm" class="creator-form">
+                                <div class="form-group">
+                                    <label for="editSubjectSelect">Create New or Modify Existing Subject</label>
+                                    <p class="input-helper-text">Select '-- Create New Subject --' or choose an existing one to edit/reschedule it.</p>
+                                    <select id="editSubjectSelect" class="glass-select">
+                                        <option value="new">-- Create New Subject --</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group flex-2">
+                                        <label for="newSubName">Subject Name <span class="required">*</span></label>
+                                        <input type="text" id="newSubName" placeholder="e.g., Environment & Ecology" required class="glass-input">
+                                    </div>
+                                    <div class="form-group flex-1">
+                                        <label for="newSubColor">Accent Color</label>
+                                        <select id="newSubColor" class="glass-select">
+                                            <option value="hsl(210, 100%, 60%)" style="background: hsl(210, 100%, 15%); color: hsl(210, 100%, 75%)">Polity Blue</option>
+                                            <option value="hsl(150, 100%, 45%)" style="background: hsl(150, 100%, 15%); color: hsl(150, 100%, 75%)">Economy Green</option>
+                                            <option value="hsl(35, 100%, 55%)" style="background: hsl(35, 100%, 15%); color: hsl(35, 100%, 75%)">History Orange</option>
+                                            <option value="hsl(275, 100%, 65%)" style="background: hsl(275, 100%, 15%); color: hsl(275, 100%, 75%)">Geography Purple</option>
+                                            <option value="hsl(190, 100%, 50%)" style="background: hsl(190, 100%, 15%); color: hsl(190, 100%, 75%)">Neon Cyan</option>
+                                            <option value="hsl(330, 100%, 60%)" style="background: hsl(330, 100%, 15%); color: hsl(330, 100%, 75%)">Neon Pink</option>
+                                            <option value="hsl(75, 100%, 45%)" style="background: hsl(75, 100%, 10%); color: hsl(75, 100%, 70%)">Neon Lime</option>
+                                            <option value="hsl(15, 100%, 55%)" style="background: hsl(15, 100%, 10%); color: hsl(15, 100%, 70%)">Neon Coral</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="newSubIcon">Subject Icon</label>
+                                    <select id="newSubIcon" class="glass-select">
+                                        <option value="fa-solid fa-leaf">Leaf (Environment)</option>
+                                        <option value="fa-solid fa-palette">Palette (Art & Culture)</option>
+                                        <option value="fa-solid fa-scale-balanced">Scales (Ethics / Law)</option>
+                                        <option value="fa-solid fa-microchip">Microchip (Science & Tech)</option>
+                                        <option value="fa-solid fa-globe">Globe (International Relations)</option>
+                                        <option value="fa-solid fa-shield-halved">Shield (Internal Security)</option>
+                                        <option value="fa-solid fa-book-bookmark">Book (History)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="newSubLectures">Batch Create / Edit Lecture Names (One per line) <span class="required">*</span></label>
+                                    <p class="input-helper-text">Provide names for your lectures. Placeholders will automatically be made for empty values.</p>
+                                    <textarea id="newSubLectures" rows="8" placeholder="e.g.,&#10;Lec 1: Intro to Ecology&#10;Lec 2: Biodiversity & Ecosystems&#10;Lec 3: Global Climate Accords" required class="glass-textarea"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="newSubScheduling">Dynamic Scheduler & Placement Strategy</label>
+                                    <p class="input-helper-text">Select how to distribute these lectures into your calendar grid.</p>
+                                    <select id="newSubScheduling" class="glass-select">
+                                        <option value="append">Append as New Days (Continuous 1 lec/day flow at the end)</option>
+                                        <option value="placeholder">Insert into Existing Days (Fill blank slot spaces/placeholders)</option>
+                                        <option value="parallel">Parallel Study (Add extra slot to range of study days)</option>
+                                        <option value="spread">Spread Evenly (Distribute lectures evenly across a range of days)</option>
+                                        <option value="clear">Clear from Schedule (Remove all calendar slots of this subject)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Dynamic Parameters (only shown for parallel/spread) -->
+                                <div id="schedulingParamsContainer" style="display: none;" class="form-row">
+                                    <div class="form-group flex-1" id="schedStartDayGroup">
+                                        <label for="schedStartDay">Start Day Index</label>
+                                        <input type="number" id="schedStartDay" value="13" min="1" class="glass-input">
+                                    </div>
+                                    <div class="form-group flex-1" id="schedEndDayGroup">
+                                        <label for="schedEndDay">End Day Index</label>
+                                        <input type="number" id="schedEndDay" value="38" min="1" class="glass-input">
+                                    </div>
+                                    <div class="form-group flex-1" id="schedLecsPerDayGroup">
+                                        <label for="schedLecsPerDay">Lecs Per Day</label>
+                                        <input type="number" id="schedLecsPerDay" value="1" min="1" max="5" class="glass-input">
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="primary-btn submit-btn ripple-effect" id="formSubmitBtn">
+                                    <i class="fa-solid fa-plus-circle"></i>
+                                    <span>Schedule Custom Content</span>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Right Panel: Library Shelf -->
+                        <div class="library-shelf-panel glass-panel">
+                            <h3 class="section-card-title">Subject Library Catalogue</h3>
+                            <p class="card-helper-text">Review and manage study subjects and their comprehensive targets.</p>
+                            
+                            <div class="catalogue-grid" id="catalogueGrid">
+                                <!-- Dynamic subjects catalogue cards -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- SECTION 6: SETTINGS VIEW -->
+                <section class="app-view" id="view-settings">
+                    <div class="settings-grid">
+                        
+                        <!-- Date Engine Adjusters -->
+                        <div class="settings-card glass-panel">
+                            <h3 class="section-card-title">
+                                <i class="fa-solid fa-clock neon-blue-text"></i>
+                                Date Dependency Adjuster
+                            </h3>
+                            <p class="card-helper-text">Shifting these dates dynamically cascades and shifts all subsequent study tracker rows, excluding Sundays!</p>
+                            
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label for="settingsStartDate">Schedule Start Date (Day 1)</label>
+                                    <input type="date" id="settingsStartDate" class="glass-input">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settingsPhase1Date">First Pending Day Date (Day 13 - Read Only)</label>
+                                    <input type="date" id="settingsPhase1Date" class="glass-input" readonly disabled>
+                                </div>
+                                
+                                <button class="primary-btn ripple-effect" id="applySettingsDatesBtn">
+                                    <i class="fa-solid fa-sync"></i>
+                                    <span>Cascade and Recalculate Dates</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Backup and Recovery -->
+                        <div class="settings-card glass-panel">
+                            <h3 class="section-card-title">
+                                <i class="fa-solid fa-database neon-emerald-text"></i>
+                                Backup & Cloud Transfer
+                            </h3>
+                            <p class="card-helper-text">Since your study tracking dashboard runs entirely client-side, make sure to export backups to save progress or sync with GitHub/Netlify deployments.</p>
+                            
+                            <div class="backup-actions">
+                                <button class="primary-btn ripple-effect success-btn" id="downloadBackupBtn">
+                                    <i class="fa-solid fa-file-export"></i>
+                                    <span>Download JSON Backup</span>
+                                </button>
+                                
+                                <div class="import-drag-area" id="importDragArea">
+                                    <i class="fa-solid fa-file-import drag-icon"></i>
+                                    <p>Drag & Drop JSON backup here</p>
+                                    <span>or</span>
+                                    <button class="secondary-btn" id="selectBackupFileBtn">Choose File</button>
+                                    <input type="file" id="backupFileInput" accept=".json" style="display: none;">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reset & Danger Zone -->
+                        <div class="settings-card glass-panel danger-border">
+                            <h3 class="section-card-title text-crimson">
+                                <i class="fa-solid fa-circle-exclamation text-crimson"></i>
+                                Reset Factory Settings
+                            </h3>
+                            <p class="card-helper-text">Revert all checked slots, note taking libraries, custom subjects and date calendars to default Excel sheets.</p>
+                            
+                            <div class="danger-actions">
+                                <button class="danger-btn ripple-effect" id="factoryResetBtn">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span>Wipe Data and Revert to Default Excel</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- LECTURE DETAIL SLIDE-OVER DRAWER -->
+    <div class="detail-drawer-overlay" id="detailDrawerOverlay"></div>
+    <div class="detail-drawer" id="detailDrawer">
+        <div class="drawer-header">
+            <div class="drawer-header-left">
+                <span class="drawer-subject-badge" id="drawerSubjectBadge">Polity</span>
+                <h3 class="drawer-title" id="drawerTitle">Lecture #11</h3>
+            </div>
+            <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Drawer">
+                <i class="fa-solid fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="drawer-body">
+            <!-- Checklist Stamp Section -->
+            <div class="drawer-section glass-panel">
+                <div class="completion-stamp-widget">
+                    <label class="premium-checkbox-container">
+                        <input type="checkbox" id="drawerCheckbox">
+                        <span class="checkmark-custom"></span>
+                        <span class="checkbox-status-label" id="drawerCheckboxLabel">Mark as Completed</span>
+                    </label>
+                    <div class="stamp-timestamp-badge" id="drawerTimestampBadge">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Metadata Row -->
+            <div class="drawer-metadata-grid">
+                <div class="meta-item">
+                    <span class="meta-lbl">Scheduled Date</span>
+                    <span class="meta-val" id="drawerScheduledDate">-</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-lbl">Phase Roadmap</span>
+                    <span class="meta-val" id="drawerPhase">-</span>
+                </div>
+            </div>
+            
+            <!-- Editable Lecture Title/Placeholder -->
+            <div class="drawer-section">
+                <label for="drawerLectureName" class="drawer-label">Lecture Name (Placeholder / Custom Title)</label>
+                <input type="text" id="drawerLectureName" class="glass-input drawer-input-glow" placeholder="Enter custom lecture title (e.g. Fundamental Rights - Intro)">
+            </div>
+            
+            <!-- Dynamic Note Taking -->
+            <div class="drawer-section flex-expand">
+                <label for="drawerNotes" class="drawer-label">Study Notes & Review Insights</label>
+                <textarea id="drawerNotes" class="glass-textarea drawer-textarea-glow" placeholder="Take bullet notes, document critical formulas, PYQ traps, or salient exception list..."></textarea>
+            </div>
+            
+            <!-- Drawer Actions -->
+            <div class="drawer-footer">
+                <button class="primary-btn ripple-effect" id="saveDrawerBtn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Save Changes</span>
+                </button>
+                <button class="secondary-btn" id="cancelDrawerBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PARTICLES LAYER FOR ANIMATION BURSTS -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
